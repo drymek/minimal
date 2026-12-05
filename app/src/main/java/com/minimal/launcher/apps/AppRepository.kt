@@ -12,6 +12,7 @@ import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
 import android.util.LruCache
+import java.util.Locale
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -60,7 +61,7 @@ class AppRepository(private val context: Context, private val scope: CoroutineSc
                 .flatMap { user -> launcherApps.getActivityList(null, user) }
                 .filter { it.componentName.packageName != context.packageName }
                 .map { AppEntry(AppKey(it.componentName, it.user), it.label.toString(), it.user != me) }
-                .sortedWith(appOrder)
+                .sortedWith(appOrder(Locale.getDefault()))
         }
     }
 

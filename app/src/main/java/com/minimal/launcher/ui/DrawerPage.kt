@@ -1,5 +1,7 @@
 package com.minimal.launcher.ui
 
+import androidx.compose.ui.res.stringResource
+import com.minimal.launcher.R
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -126,7 +128,7 @@ fun DrawerPage(app: Launcher, apps: List<AppEntry>, settings: Settings, isCurren
                 }
                 if (query.isBlank() && (hiddenCount > 0 || showHidden)) item(key = "hidden-toggle") {
                     TextButton(onClick = { showHidden = !showHidden }, modifier = Modifier.padding(top = 16.dp)) {
-                        Text(if (showHidden) "← Wszystkie aplikacje" else "Ukryte ($hiddenCount)", color = Dim)
+                        Text(if (showHidden) stringResource(R.string.back_to_all_apps) else stringResource(R.string.hidden_count, hiddenCount), color = Dim)
                     }
                 }
             }
@@ -162,7 +164,7 @@ private fun SearchField(focusable: Boolean, query: String, onQueryChange: (Strin
             modifier = Modifier.fillMaxWidth().focusProperties { canFocus = focusable },
             decorationBox = { inner ->
                 Box {
-                    if (query.isEmpty()) Text("Szukaj", color = Dim, fontSize = 20.sp)
+                    if (query.isEmpty()) Text(stringResource(R.string.search), color = Dim, fontSize = 20.sp)
                     inner()
                 }
             },
@@ -192,21 +194,21 @@ private fun AppRow(app: Launcher, entry: AppEntry, onHome: Boolean, hidden: Bool
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(
-                text = { Text(if (onHome) "Usuń z ekranu głównego" else "Dodaj do ekranu głównego") },
+                text = { Text(if (onHome) stringResource(R.string.remove_from_home) else stringResource(R.string.add_to_home)) },
                 onClick = {
                     scope.launch { if (onHome) app.settings.removeFromHome(entry.key) else app.settings.addToHome(entry.key) }
                     menu = false
                 },
             )
             DropdownMenuItem(
-                text = { Text(if (hidden) "Pokaż na liście" else "Ukryj") },
+                text = { Text(if (hidden) stringResource(R.string.show_in_list) else stringResource(R.string.hide)) },
                 onClick = {
                     scope.launch { app.settings.setHidden(entry.key, !hidden) }
                     menu = false
                 },
             )
             BrakeMenuItem(app, entry, braked, onDone = { menu = false })
-            DropdownMenuItem(text = { Text("Informacje o aplikacji") }, onClick = {
+            DropdownMenuItem(text = { Text(stringResource(R.string.app_info)) }, onClick = {
                 app.apps.openAppInfo(entry.key); menu = false
             })
         }

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search">Szukaj</string>
+    <string name="remove_from_home">Usuń z ekranu głównego</string>
+    <string name="add_to_home">Dodaj do ekranu głównego</string>
+    <string name="show_in_list">Pokaż na liście</string>
+    <string name="hide">Ukryj</string>
+    <string name="app_info">Informacje o aplikacji</string>
+    <string name="hidden_count">Ukryte (%1$d)</string>
+    <string name="back_to_all_apps">← Wszystkie aplikacje</string>
+    <string name="period_today">Dziś</string>
+    <string name="period_week">7 dni</string>
+    <string name="usage_title">Użycie</string>
+    <string name="screen_time">Czas na ekranie: %1$s</string>
+    <string name="background_explainer">„W tle” = czas działania usługi pierwszoplanowej (np. odtwarzanie, nawigacja).</string>
+    <string name="no_usage_data">Brak danych za ten okres.</string>
+    <string name="usage_access_needed">Zestawienie wymaga dostępu do danych o użyciu.</string>
+    <string name="usage_access_hint">Włącz „Minimal” na liście, potem wróć tutaj.</string>
+    <string name="grant_access">Przyznaj dostęp</string>
+    <string name="in_background">w tle %1$s</string>
+    <string name="music_title">Muzyka</string>
+    <string name="edit">Edytuj</string>
+    <string name="music_empty">Wybierz aplikacje muzyczne przyciskiem „Edytuj”.</string>
+    <string name="music_access_needed">Sterowanie muzyką wymaga dostępu do powiadomień.</string>
+    <string name="restricted_settings_hint">Jeśli przełącznik jest wyszarzony: Informacje o aplikacji → ⋮ → „Zezwól na ustawienia z ograniczeniami”.</string>
+    <string name="info">Informacje</string>
+    <string name="nothing_playing">Nic nie gra</string>
+    <string name="open">Otwórz</string>
+    <string name="previous">Poprzedni</string>
+    <string name="play_pause">Odtwórz/Pauza</string>
+    <string name="next">Następny</string>
+    <string name="music_apps_title">Aplikacje muzyczne</string>
+    <string name="done">Gotowe</string>
+    <string name="music_apps_hint">Każda wybrana aplikacja dostaje własny odtwarzacz. Przeciągnij ≡, aby zmienić kolejność.</string>
+    <string name="show_suggested">Pokaż tylko sugerowane</string>
+    <string name="show_all_apps">Pokaż wszystkie aplikacje</string>
+    <string name="drag">Przeciągnij</string>
+    <string name="brake_on">Włącz hamulec</string>
+    <string name="brake_off">Wyłącz hamulec</string>
+    <string name="lock_dialog_title">Blokada podwójnym stuknięciem</string>
+    <string name="lock_dialog_text">Android pozwala blokować ekran tylko usługom ułatwień dostępu. Włącz „Minimal – gesty” w Ułatwieniach dostępu (Zainstalowane aplikacje). Jeśli przełącznik jest wyszarzony: Informacje o aplikacji → ⋮ → „Zezwól na ustawienia z ograniczeniami”.</string>
+    <string name="open_settings">Otwórz ustawienia</string>
+    <string name="home_empty_hint">Przesuń w lewo, przytrzymaj aplikację i wybierz „Dodaj do ekranu głównego”</string>
+    <string name="brake_today">Dziś już %1$s</string>
+    <string name="brake_question">Na pewno teraz?</string>
+    <string name="open_countdown">Otwórz (%1$d)</string>
+    <string name="not_now">Nie teraz</string>
+    <string name="gesture_service_label">Minimal – gesty</string>
+    <string name="gesture_service_description">Pozwala launcherowi Minimal zablokować ekran podwójnym stuknięciem i wysunąć powiadomienia ruchem w dół. Usługa nie odczytuje zawartości ekranu.</string>
+    <string name="media_service_label">Minimal – sterowanie muzyką</string>
+</resources>

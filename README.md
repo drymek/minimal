@@ -1,58 +1,59 @@
 # Minimal
 
-Czarno-biały launcher na Androida: mniej kolorów, mniej bodźców, mniej odruchowego scrollowania.
+A black-and-white Android launcher: fewer colours, fewer triggers, less mindless scrolling.
 
-*A black-and-white Android launcher. The UI is in Polish.*
+**[Website](https://drymek.github.io/minimal/) · [Download APK](https://github.com/drymek/minimal/releases/latest/download/minimal.apk)**
 
-**[Strona projektu](https://drymek.github.io/minimal/) · [Pobierz APK](https://github.com/drymek/minimal/releases/latest/download/minimal.apk)**
-
-| Ekran główny | Wszystkie aplikacje | Muzyka | Użycie | Hamulec |
+| Home | All apps | Music | Usage | Brake |
 |---|---|---|---|---|
 | ![](docs/screenshots/home.png) | ![](docs/screenshots/drawer.png) | ![](docs/screenshots/music.png) | ![](docs/screenshots/usage.png) | ![](docs/screenshots/brake.png) |
 
-## Funkcje
+## Features
 
-- **Monochromatyczne ikony.** Biały glif na ciemnym kafelku z warstwy „ikon motywu” Androida 13+; pozostałe ikony są odbarwiane.
-- **Ekran główny z dowolnym układem.** Przytrzymaj i przeciągnij ikonę w dowolną komórkę siatki — z widocznymi miejscami docelowymi.
-- **Wszystkie aplikacje A–Z.** Wyszukiwarka ignorująca polskie znaki i pasek liter do przeciągania palcem.
-- **Ukrywanie aplikacji** z listy i wyszukiwarki.
-- **Sterowanie muzyką.** Osobny odtwarzacz dla każdej wybranej aplikacji (Spotify, podcasty, audiobooki…), we własnej kolejności.
-- **Użycie.** Czas na ekranie i czas działania w tle dla każdej aplikacji — dziś albo z 7 dni.
-- **Hamulec.** Wybrane aplikacje otwierają się dopiero po 5 sekundach, z informacją, ile już dziś w nich spędzono.
-- **Gesty.** Ruch w dół wysuwa powiadomienia, podwójne stuknięcie blokuje ekran.
-- **Profil służbowy** — aplikacje z teczką są na liście jak pozostałe.
-- **Bez internetu.** Aplikacja nie ma uprawnienia do sieci; nic nie wysyła.
+- **Monochrome icons.** A white glyph on a dark tile, taken from Android 13+ themed-icon layers; other icons are desaturated.
+- **Free-form home screen.** Long-press and drag an icon to any cell of the grid, with drop targets shown while dragging.
+- **All apps, A–Z.** Diacritic-insensitive search and a letter rail you can scrub with your finger.
+- **Hide apps** from the list and from search.
+- **Music controls.** A separate player for every music app you pick (Spotify, podcasts, audiobooks…), in your own order.
+- **Usage.** Screen time and background time for each app — today or the last 7 days.
+- **Brake.** Selected apps open only after a 5-second pause that shows how long you have already spent in them today.
+- **Gestures.** Swipe down for notifications, double-tap to lock the screen.
+- **Work profile** apps appear in the list like any other app.
+- **No internet.** The app has no network permission and sends nothing anywhere.
+- **English and Polish**, following the system language (or the per-app language on Android 13+).
 
-## Instalacja
+## Install
 
-1. Pobierz [najnowszy APK](https://github.com/drymek/minimal/releases/latest) i zainstaluj (Android poprosi o zgodę na instalację z przeglądarki).
-2. Otwórz ikonę **Minimal** i zgódź się na ustawienie go jako aplikacji ekranu głównego.
+1. Download the [latest APK](https://github.com/drymek/minimal/releases/latest) and install it (Android will ask to allow installs from your browser).
+2. Open the **Minimal** icon and accept making it your home app.
 
-Wymaga Androida 10 lub nowszego.
+Requires Android 10 or newer.
 
-### Uprawnienia, o które poprosi
+### Permissions it asks for
 
-| Funkcja | Uprawnienie | Gdzie włączyć |
+| Feature | Permission | Where to grant it |
 |---|---|---|
-| Sterowanie muzyką | Dostęp do powiadomień | ekran Muzyka → „Przyznaj dostęp” |
-| Ekran Użycie, hamulec | Dostęp do danych o użyciu | ekran Użycie → „Przyznaj dostęp” |
-| Blokada podwójnym stuknięciem | Ułatwienia dostępu („Minimal – gesty”) | pokaże się przy pierwszym podwójnym stuknięciu |
+| Music controls | Notification access | Music screen → “Grant access” |
+| Usage screen, brake | Usage access | Usage screen → “Grant access” |
+| Double-tap to lock | Accessibility (“Minimal – gestures”) | Prompted on the first double tap |
 
-Na Androidzie 13+ przełączniki dla aplikacji spoza sklepu bywają wyszarzone: *Informacje o aplikacji → ⋮ → „Zezwól na ustawienia z ograniczeniami”*.
+On Android 13+ the switches for sideloaded apps may be greyed out: *App info → ⋮ → “Allow restricted settings”*.
 
-## Budowanie
+## Building
 
 ```sh
-./gradlew testDebugUnitTest assembleDebug      # testy + APK debug
-./gradlew recordRoborazziDebug                 # odśwież screenshoty w docs/screenshots
+./gradlew testDebugUnitTest assembleDebug   # tests + debug APK
+./gradlew recordRoborazziDebug              # refresh docs/screenshots
 ```
 
-Wymaga JDK 17 i Android SDK (platforma 35). Screenshoty renderują prawdziwe ekrany z fikcyjnymi danymi (`app/src/test/.../screenshots`).
+Requires JDK 17 and the Android SDK (platform 35). Screenshots render the real screens with fake data (`app/src/test/.../screenshots`).
 
-Release: wypchnij tag `vX.Y.Z` — GitHub Actions zbuduje, podpisze i opublikuje APK.
+To release, push a `vX.Y.Z` tag — GitHub Actions builds, signs and publishes the APK.
 
-Architektura i decyzje projektowe: [DESIGN.md](DESIGN.md).
+UI strings live in `app/src/main/res/values/strings.xml` (English) and `values-pl/strings.xml` (Polish); a unit test fails if a translation is missing.
 
-## Licencja
+Architecture and design decisions: [DESIGN.md](DESIGN.md).
+
+## License
 
 [MIT](LICENSE)

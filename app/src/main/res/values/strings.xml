@@ -1,5 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="gesture_service_label">Minimal – gesty</string>
-    <string name="gesture_service_description">Pozwala launcherowi Minimal zablokować ekran podwójnym stuknięciem i wysunąć powiadomienia ruchem w dół. Usługa nie odczytuje zawartości ekranu.</string>
+    <string name="search">Search</string>
+    <string name="remove_from_home">Remove from home screen</string>
+    <string name="add_to_home">Add to home screen</string>
+    <string name="show_in_list">Show in list</string>
+    <string name="hide">Hide</string>
+    <string name="app_info">App info</string>
+    <string name="hidden_count">Hidden (%1$d)</string>
+    <string name="back_to_all_apps">← All apps</string>
+    <string name="period_today">Today</string>
+    <string name="period_week">7 days</string>
+    <string name="usage_title">Usage</string>
+    <string name="screen_time">Screen time: %1$s</string>
+    <string name="background_explainer">“In background” = time running a foreground service (e.g. playback, navigation).</string>
+    <string name="no_usage_data">No data for this period.</string>
+    <string name="usage_access_needed">This overview needs usage access.</string>
+    <string name="usage_access_hint">Turn on “Minimal” in the list, then come back here.</string>
+    <string name="grant_access">Grant access</string>
+    <string name="in_background">in background %1$s</string>
+    <string name="music_title">Music</string>
+    <string name="edit">Edit</string>
+    <string name="music_empty">Pick music apps with “Edit”.</string>
+    <string name="music_access_needed">Music controls need notification access.</string>
+    <string name="restricted_settings_hint">If the switch is greyed out: App info → ⋮ → “Allow restricted settings”.</string>
+    <string name="info">Info</string>
+    <string name="nothing_playing">Nothing playing</string>
+    <string name="open">Open</string>
+    <string name="previous">Previous</string>
+    <string name="play_pause">Play/Pause</string>
+    <string name="next">Next</string>
+    <string name="music_apps_title">Music apps</string>
+    <string name="done">Done</string>
+    <string name="music_apps_hint">Each selected app gets its own player. Drag ≡ to reorder.</string>
+    <string name="show_suggested">Show suggested only</string>
+    <string name="show_all_apps">Show all apps</string>
+    <string name="drag">Drag</string>
+    <string name="brake_on">Turn on brake</string>
+    <string name="brake_off">Turn off brake</string>
+    <string name="lock_dialog_title">Double-tap to lock</string>
+    <string name="lock_dialog_text">Android lets only accessibility services lock the screen. Turn on “Minimal – gestures” in Accessibility (Installed apps). If the switch is greyed out: App info → ⋮ → “Allow restricted settings”.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="home_empty_hint">Swipe left, long-press an app and choose “Add to home screen”</string>
+    <string name="brake_today">Already %1$s today</string>
+    <string name="brake_question">Sure, right now?</string>
+    <string name="open_countdown">Open (%1$d)</string>
+    <string name="not_now">Not now</string>
+    <string name="gesture_service_label">Minimal – gestures</string>
+    <string name="gesture_service_description">Lets the Minimal launcher lock the screen with a double tap and pull down notifications with a downward swipe. The service does not read screen content.</string>
+    <string name="media_service_label">Minimal – music controls</string>
 </resources>

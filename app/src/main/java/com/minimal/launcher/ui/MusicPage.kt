@@ -1,5 +1,7 @@
 package com.minimal.launcher.ui
 
+import androidx.compose.ui.res.stringResource
+import com.minimal.launcher.R
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -96,13 +98,13 @@ fun MusicPage(app: Launcher, apps: List<AppEntry>, allowed: List<String>) {
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Muzyka", fontSize = 28.sp, color = Color.White, modifier = Modifier.weight(1f))
-                TextButton(onClick = { editing = true }) { Text("Edytuj", color = Dim) }
+                Text(stringResource(R.string.music_title), fontSize = 28.sp, color = Color.White, modifier = Modifier.weight(1f))
+                TextButton(onClick = { editing = true }) { Text(stringResource(R.string.edit), color = Dim) }
             }
         }
         if (access == MediaAccess.Missing) item { AccessCard(app) }
         if (cards.isEmpty()) item {
-            Text("Wybierz aplikacje muzyczne przyciskiem „Edytuj”.", color = Dim, modifier = Modifier.padding(top = 24.dp))
+            Text(stringResource(R.string.music_empty), color = Dim, modifier = Modifier.padding(top = 24.dp))
         }
         items(cards, key = { it.packageName }) { card ->
             PlayerCard(app, card, byPackage[card.packageName])
@@ -114,23 +116,23 @@ fun MusicPage(app: Launcher, apps: List<AppEntry>, allowed: List<String>) {
 private fun AccessCard(app: Launcher) {
     val context = LocalContext.current
     Card {
-        Text("Sterowanie muzyką wymaga dostępu do powiadomień.", color = Color.White)
+        Text(stringResource(R.string.music_access_needed), color = Color.White)
         Spacer(Modifier.height(4.dp))
         Text(
-            "Jeśli przełącznik jest wyszarzony: Informacje o aplikacji → ⋮ → „Zezwól na ustawienia z ograniczeniami”.",
+            stringResource(R.string.restricted_settings_hint),
             color = Dim,
             fontSize = 13.sp,
         )
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { context.startActivity(app.media.accessSettingsIntent()) }) {
-                Text("Przyznaj dostęp", color = Color.White)
+                Text(stringResource(R.string.grant_access), color = Color.White)
             }
             TextButton(onClick = {
                 context.startActivity(
                     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
                 )
-            }) { Text("Informacje", color = Dim) }
+            }) { Text(stringResource(R.string.info), color = Dim) }
         }
     }
 }
@@ -147,8 +149,8 @@ private fun PlayerCard(app: Launcher, state: PlayerState, entry: AppEntry?) {
         Spacer(Modifier.height(12.dp))
         when (state) {
             is PlayerState.Idle -> Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Nic nie gra", color = Dim, modifier = Modifier.weight(1f))
-                OutlinedButton(onClick = open) { Text("Otwórz", color = Color.White) }
+                Text(stringResource(R.string.nothing_playing), color = Dim, modifier = Modifier.weight(1f))
+                OutlinedButton(onClick = open) { Text(stringResource(R.string.open), color = Color.White) }
             }
             is PlayerState.Active -> ActivePlayer(state) { action, seekTo -> app.media.send(state.packageName, action, seekTo) }
         }
@@ -170,18 +172,18 @@ private fun ActivePlayer(state: PlayerState.Active, send: (Action, Long) -> Unit
     Progress(state, onSeek = { send(Action.Seek, it) })
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = { send(Action.Previous, 0) }, enabled = Action.Previous in state.actions) {
-            Icon(Icons.Filled.SkipPrevious, "Poprzedni", tint = if (Action.Previous in state.actions) Color.White else Line)
+            Icon(Icons.Filled.SkipPrevious, stringResource(R.string.previous), tint = if (Action.Previous in state.actions) Color.White else Line)
         }
         IconButton(onClick = { send(Action.PlayPause, 0) }, modifier = Modifier.size(56.dp)) {
             Icon(
                 if (state.playback == Playback.Playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                "Odtwórz/Pauza",
+                stringResource(R.string.play_pause),
                 tint = Color.White,
                 modifier = Modifier.size(40.dp),
             )
         }
         IconButton(onClick = { send(Action.Next, 0) }, enabled = Action.Next in state.actions) {
-            Icon(Icons.Filled.SkipNext, "Następny", tint = if (Action.Next in state.actions) Color.White else Line)
+            Icon(Icons.Filled.SkipNext, stringResource(R.string.next), tint = if (Action.Next in state.actions) Color.White else Line)
         }
     }
 }
@@ -247,10 +249,10 @@ private fun MusicAppsPicker(
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Aplikacje muzyczne", fontSize = 24.sp, color = Color.White, modifier = Modifier.weight(1f))
-                TextButton(onClick = onDone) { Text("Gotowe", color = Color.White) }
+                Text(stringResource(R.string.music_apps_title), fontSize = 24.sp, color = Color.White, modifier = Modifier.weight(1f))
+                TextButton(onClick = onDone) { Text(stringResource(R.string.done), color = Color.White) }
             }
-            Text("Każda wybrana aplikacja dostaje własny odtwarzacz. Przeciągnij ≡, aby zmienić kolejność.", color = Dim, fontSize = 13.sp)
+            Text(stringResource(R.string.music_apps_hint), color = Dim, fontSize = 13.sp)
             Spacer(Modifier.height(12.dp))
         }
         item {
@@ -262,7 +264,7 @@ private fun MusicAppsPicker(
         }
         item {
             TextButton(onClick = { showAll = !showAll }, modifier = Modifier.padding(top = 8.dp)) {
-                Text(if (showAll) "Pokaż tylko sugerowane" else "Pokaż wszystkie aplikacje", color = Dim)
+                Text(if (showAll) stringResource(R.string.show_suggested) else stringResource(R.string.show_all_apps), color = Dim)
             }
         }
     }
@@ -332,7 +334,7 @@ private fun PickerRow(app: Launcher, entry: AppEntry, checked: Boolean, handle: 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (handle != null) {
-            Icon(Icons.Filled.DragHandle, "Przeciągnij", tint = Dim, modifier = handle.size(40.dp).padding(8.dp))
+            Icon(Icons.Filled.DragHandle, stringResource(R.string.drag), tint = Dim, modifier = handle.size(40.dp).padding(8.dp))
         } else {
             Spacer(Modifier.width(40.dp))
         }

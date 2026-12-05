@@ -1,143 +1,82 @@
-# Minimal Launcher — szkic architektury
+# Minimal Launcher — design
 
-Status: szkic, przed implementacją. Zmiany akceptowane przez właściciela zapisujemy w sekcji "Dziennik zmian".
+Current architecture and the decisions behind it. Accepted changes go into the decision log at the end.
 
-## Zakres
+## Scope
 
-1. **Home** — siatka ikon (8 kolumn jak na screenie), ikony w skali szarości.
-2. **Drawer** (swipe →) — pole wyszukiwania + lista aplikacji A–Z + pasek liter do przeciągania (fast scroll).
-3. **Muzyka** (kolejny swipe →) — osobna karta playera dla każdej aplikacji z listy dozwolonych.
-4. **Ustawienia** — wybór aplikacji, które mogą pojawiać się na ekranie muzyki (+ zawartość home).
+1. **Home** — free-form grid (8 columns) of monochrome icons, only the apps the user picks.
+2. **All apps** (swipe →) — search field, A–Z list with letter headers, draggable letter rail, hidden apps.
+3. **Music** (swipe →) — one player card per app the user allows, in the user's order.
+4. **Usage** (swipe →) — screen time and foreground-service time per app, today or 7 days.
+5. **Brake** — selected apps open only after a 5-second pause screen.
+6. **Gestures** on home — swipe down for notifications, double-tap to lock.
 
-## Stos
+UI languages: English (default) and Polish, via Android string resources.
 
-Kotlin, Jetpack Compose (Material3, ale styl monochromatyczny), jedna Activity, `HorizontalPager` z 3 stronami, DataStore (Preferences), minSdk 29, targetSdk 35. Bez DI-frameworka — ręczne obiekty w `Application`.
+## Stack
 
-## Systemy Androida, których to dotyka
+Kotlin, Jetpack Compose (Material 3, monochrome theme), a single Activity with a `HorizontalPager`, DataStore Preferences, minSdk 29, targetSdk 35. No DI framework: `LauncherApp` (the `Application`) wires the repositories.
 
-| Potrzeba | API | Uwagi |
+## Android systems it touches
+
+| Need | API | Notes |
 |---|---|---|
-| Bycie launcherem | `intent-filter` MAIN + HOME + DEFAULT, `launchMode=singleTask` | Przycisk Home wraca na stronę 0. |
-| Lista aplikacji (w tym profil służbowy — teczki na screenie) | `LauncherApps.getActivityList(null, user)` dla każdego `UserManager.userProfiles` | Unika `QUERY_ALL_PACKAGES`, ale wymaga `<queries>` z intencją MAIN/LAUNCHER — inaczej Android 11+ zwraca tylko aplikacje systemowe. |
-| Zmiany pakietów | `LauncherApps.Callback` | Jedno źródło odświeżania. |
-| Uruchomienie | `LauncherApps.startMainActivity(component, user, ...)` | Działa też dla profilu służbowego. |
-| Czarno-białe ikony | `ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })` przy rysowaniu | Filtr w czasie rysowania, nie przetwarzamy bitmap. |
-| Sesje multimediów | `MediaSessionManager.getActiveSessions(listenerComponent)` + `OnActiveSessionsChangedListener` | Wymaga dostępu do powiadomień → pusty `NotificationListenerService` jako "klucz". |
-| Kandydaci do listy muzyki | `queryIntentServices("android.media.browse.MediaBrowserService")` ∪ pakiety widziane w aktywnych sesjach | Spotify, YT Music, Pocket Casts itd. deklarują ten serwis. |
+| Be a launcher | `MAIN` + `HOME` + `DEFAULT` intent filter, `launchMode=singleTask` | Home press while in front → page 0. `SetupActivity` (app-list icon) requests `RoleManager.ROLE_HOME`. |
+| App list incl. work profile | `LauncherApps.getActivityList(null, user)` for each `UserManager.userProfiles` | Needs a `<queries>` entry for `MAIN`/`LAUNCHER`; without it Android 11+ returns only system apps. |
+| Package changes | `LauncherApps.Callback` | Single refresh source; also clears the icon cache. |
+| Launching | `LauncherApps.startMainActivity` | Works for work-profile apps too. |
+| Monochrome icons | `AdaptiveIconDrawable.monochrome` (API 33) drawn white on a `#262626` tile | Layers are 108dp with the middle 72dp visible, hence 1.5× bounds. Fallback: desaturated badged icon. |
+| Media sessions | `MediaSessionManager.getActiveSessions` + `OnActiveSessionsChangedListener` | Requires notification access; `MediaKeyService` is an empty `NotificationListenerService` that only acts as the key. |
+| Music app candidates | `queryIntentServices` for `MediaBrowserService` and Media3 session services ∪ packages with live sessions | Declared in `<queries>`. |
+| Usage | `UsageStatsManager.queryEvents` | Requires usage access (`PACKAGE_USAGE_STATS`, granted by the user). |
+| Notifications gesture | `StatusBarManager.expandNotificationsPanel` via reflection (`EXPAND_STATUS_BAR`) | Fallback: accessibility global action. |
+| Lock gesture | `AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN` | `GestureService` reads no window content. |
 
-## Rozważone kształty
+The app has no `INTERNET` permission.
 
-**A. Repozytoria w `Application` + jeden `StateFlow` na źródło prawdy (wybrany).**
-`AppRepository` jest właścicielem listy aplikacji, `MediaRepository` — sesji, `SettingsStore` — preferencji. Strony UI tylko łączą przepływy (`combine`) i wywołują akcje. Każdy stan ma jednego właściciela.
+## Shapes considered
 
-**B. `NotificationListenerService` jako właściciel stanu muzyki, pushujący do singletona.**
-Odrzucony: cykl życia serwisu kontroluje system (bywa odłączany), stan dublowałby się między serwisem a UI, a `MediaSessionManager` z listenerem działa z procesu aplikacji, gdy tylko dostęp jest przyznany. Serwis zostaje pusty — tylko jako token uprawnienia.
+**A. Repositories owned by the Application, one `StateFlow` per source of truth (chosen).**
+`AppRepository` owns the app list and icons, `MediaRepository` the sessions, `SettingsStore` the preferences, `UsageRepository` usage queries. Screens combine flows and call actions. Each piece of state has one owner.
 
-## Typy
+**B. `NotificationListenerService` owns music state and pushes into a singleton.**
+Rejected: the system controls the service lifecycle (it gets unbound), state would be duplicated between service and UI, and `MediaSessionManager` works from the app process once access is granted.
+
+## Seams
+
+The UI depends on the `Launcher` interface (`AppsApi`, `MediaApi`, `SettingsApi`, `UsageApi`), not on `LauncherApp`. `LauncherApp` implements it with the Android-backed repositories; `FakeLauncher` (tests) implements it with made-up data so screenshots render the real screens without any data from a real phone.
+
+All app launches from the UI go through `LocalLaunch`, which applies the brake. Nothing in the UI calls `AppsApi.launch` directly for a user tap.
+
+## Core types
 
 ```kotlin
-// Tożsamość aplikacji: komponent + profil. Pakiet sam nie wystarcza (ta sama apka w profilu prywatnym i służbowym).
-data class AppKey(val component: ComponentName, val user: UserHandle)
-
-data class AppEntry(
-    val key: AppKey,
-    val label: String,
-    val sortKey: String,       // label znormalizowany: Collator(pl), bez diakrytyków dla indeksu liter
-    val isWorkProfile: Boolean,
-)
-
-// Ikony ładowane leniwie, cache po AppKey; nie siedzą w AppEntry, żeby lista była tania do porównań.
-interface IconCache { suspend fun icon(key: AppKey): ImageBitmap }
+data class AppKey(val component: ComponentName, val user: UserHandle)   // package alone is ambiguous across profiles
+data class AppEntry(val key: AppKey, val label: String, val isWorkProfile: Boolean)  // + searchKey, letter
 
 data class Settings(
-    val homeApps: List<AppKey>,          // kolejność = kolejność w siatce
-    val musicApps: List<String>,         // packageName w kolejności wyświetlania — sesja należy do pakietu
+    val homeApps: Map<Int, AppKey>,   // cell index (row * 8 + column) → app; empty cells are absent
+    val musicApps: List<String>,      // package names in display order
+    val hiddenApps: Set<AppKey>,
+    val brakedApps: Set<String>,
 )
 
-sealed interface PlayerState {
-    val packageName: String
-    data class Active(
-        override val packageName: String,
-        val title: String?, val artist: String?, val art: ImageBitmap?,
-        val playback: Playback,          // Playing | Paused | Buffering | Stopped
-        val positionMs: Long?, val durationMs: Long?,
-        val actions: Set<Action>,        // z PlaybackState.actions — przycisk pokazujemy tylko gdy dostępny
-    ) : PlayerState
-    data class Idle(override val packageName: String) : PlayerState // dozwolona, brak sesji → karta "Otwórz"
-}
-
-enum class Action { PlayPause, Next, Previous, Seek }
-
-sealed interface MediaAccess { data object Granted : MediaAccess; data object Missing : MediaAccess }
+sealed interface PlayerState { Active(...), Idle(packageName) }
+data class Usage(val foregroundMs: Long, val serviceMs: Long)
 ```
 
-## Moduły / pliki
+Pure, unit-tested functions carry the logic: `drawerModel` and `appOrder(locale)` (A–Z sections and search), `moveTo` / `firstFreeCell` (home grid), `usageFrom` (usage from raw events), `formatDuration`.
 
-```
-app/src/main/java/.../
-  LauncherApp.kt              // Application: tworzy repozytoria
-  MainActivity.kt             // HOME activity, pager, onNewIntent → strona 0
-  apps/AppRepository.kt       // StateFlow<List<AppEntry>>, launch(key), LauncherApps.Callback
-  apps/IconCache.kt           // LruCache<AppKey, ImageBitmap>
-  media/MediaRepository.kt    // StateFlow<MediaAccess>, StateFlow<Map<String, MediaController>>, transport(pkg, Action)
-  media/MediaKeyService.kt    // pusty NotificationListenerService
-  settings/SettingsStore.kt   // DataStore → Flow<Settings>, edycje
-  ui/HomePage.kt              // LazyVerticalGrid(8), long-press → menu: usuń z home / info
-  ui/DrawerPage.kt            // TextField + LazyColumn z nagłówkami liter + AlphabetRail
-  ui/AlphabetRail.kt          // pointerInput drag → litera → scrollToItem(indeks pierwszej pozycji)
-  ui/MusicPage.kt             // karta na pakiet z Settings.musicApps
-  ui/SettingsScreen.kt        // wybór aplikacji muzycznych + prośba o dostęp do powiadomień
-  ui/GrayIcon.kt              // Image(colorFilter = grayscale)
-```
+## Decision log
 
-## Kluczowe sygnatury
-
-```kotlin
-class AppRepository(context: Context, scope: CoroutineScope) {
-    val apps: StateFlow<List<AppEntry>>           // posortowane Collatorem
-    fun launch(key: AppKey, bounds: Rect?)
-}
-
-class MediaRepository(context: Context, scope: CoroutineScope) {
-    val access: StateFlow<MediaAccess>
-    val players: StateFlow<Map<String, PlayerState.Active>> // klucz: packageName
-    fun send(packageName: String, action: Action, seekToMs: Long? = null)
-    fun refreshAccess()                            // wołane w onResume (użytkownik mógł wrócić z ustawień)
-}
-
-// Czysta funkcja — testowalna bez Androida.
-fun musicCards(allowed: Set<String>, players: Map<String, PlayerState.Active>): List<PlayerState>
-
-// Czysta funkcja — filtr wyszukiwania + sekcje liter.
-fun drawerModel(apps: List<AppEntry>, query: String): DrawerModel
-data class DrawerModel(val rows: List<DrawerRow>, val letterIndex: Map<Char, Int>)
-```
-
-Pozycja odtwarzania: `PlaybackState.position` + `(elapsedRealtime − lastPositionUpdateTime) × speed`, liczone w UI co ~500 ms tylko gdy strona muzyki jest widoczna i stan = Playing.
-
-## Decyzje (zaakceptowane przez właściciela, 2026-12-05)
-
-1. Home = wybrane aplikacje: long-press w drawerze → "dodaj do home"; kolejność zmieniana na home. Pusty home pokazuje podpowiedź "przesuń →".
-2. Dozwolona aplikacja bez aktywnej sesji → karta `Idle` z przyciskiem "Otwórz".
-3. Toolchain: Homebrew (`openjdk@17`, `android-commandlinetools`), build z CLI (`./gradlew assembleDebug`).
-
-## Dziennik zmian
-
-- 2026-12-05 — właściciel rozstrzygnął otwarte decyzje 1–3 (patrz wyżej).
-- 2026-12-05 — właściciel: kolejność na home zmieniana przeciąganiem. Long-press podnosi ikonę; ruch = przeciąganie, puszczenie bez ruchu = menu. `SettingsStore.moveOnHome` zastąpione `setHome(keys)`, zapis raz po puszczeniu.
-
-## Odstępstwa w implementacji (czekają na akceptację właściciela)
-
-- `AppEntry.sortKey` → `searchKey` (bez diakrytyków, lowercase) + `letter` + komparator `appOrder` ('#' najpierw, potem litera, potem Collator pl). Powód: sekcje liter muszą być ciągłe; sam Collator rozrzucał sekcję '#'.
-- `IconCache` wchłonięty przez `AppRepository.icon(key)` — jedyny konsument i jedyne źródło unieważnień (callback pakietów).
-- `PlayerState.Active` ma dodatkowo `positionUpdatedAt` i `speed`, a `positionNow()` ekstrapoluje pozycję — bez tego pasek postępu stałby w miejscu.
-- `AppRepository.launchPackage(pkg)` — karty muzyki znają tylko pakiet.
-- Siatka home: 8 kolumn, bez podpisów (jak na screenie) — stała `HOME_COLUMNS`.
-- 2026-12-05 — błąd zgłoszony przez właściciela: drawer pokazywał tylko część aplikacji. Przyczyna: brak deklaracji widoczności pakietów; dodano `<queries>` MAIN/LAUNCHER.
-- 2026-12-05 — przeciąganie nie działało na telefonie (zgłoszenie właściciela). Przyczyna: dwa detektory gestów na siatce ścigały się po long-pressie, a scroll siatki przechwytywał ruch. Teraz jeden detektor na kafelku (najgłębszy węzeł, konsumuje ruch po long-pressie), pozycje liczone z LayoutCoordinates. Zweryfikowane na Galaxy A36 przez adb: zmiana kolejności zapisuje się, ikona jest pod palcem, long-press bez ruchu otwiera menu.
-- 2026-12-05 — właściciel: ikony w dowolnym miejscu siatki + placeholdery podczas przeciągania. Model home: lista → `Map<Int, AppKey>` (indeks komórki), upuszczenie na zajętą komórkę = zamiana, dodanie = pierwsza wolna komórka. Stary zapis migrowany (pozycja na liście → komórka). Siatka: zwykły layout zamiast LazyVerticalGrid. Zweryfikowane na telefonie przez adb.
-- 2026-12-05 — właściciel: kolejność aplikacji muzycznych. `musicApps` Set → List (klucz `music_order`, stary zbiór migrowany). Zmiana kolejności uchwytem ≡ w „Edytuj”.
-- 2026-12-05 — właściciel: 4. ekran „Użycie” (ikona, czas na ekranie, czas w tle; Dziś / 7 dni). Wymaga PACKAGE_USAGE_STATS (dostęp przyznaje użytkownik). Czasy liczone ze zdarzeń UsageEvents czystą funkcją `usageFrom` (testy), nie z dziennych agregatów. „W tle” = czas usługi pierwszoplanowej — pełny czas pracy w tle wymaga uprawnień systemowych (BatteryStats), niedostępny.
-- 2026-12-05 — właściciel: monochromatyczne ikony (warstwa `AdaptiveIconDrawable.monochrome`, biały glif na kafelku #262626; fallback: odbarwiona ikona), hamulec (pakiety w `brakedApps`; wszystkie uruchomienia z UI przez `LocalLaunch`, ekran z 5-s odliczaniem i dzisiejszym czasem), gesty na home (ruch w dół → `StatusBarManager.expandNotificationsPanel` przez refleksję, fallback usługa dostępności; podwójne stuknięcie → `GLOBAL_ACTION_LOCK_SCREEN`, wymaga włączenia `GestureService`), ukrywanie aplikacji (`hiddenApps` po AppKey; znikają z listy i wyszukiwania, widok „Ukryte (N)”). Niezweryfikowane na telefonie — adb rozłączony.
-- 2026-12-05 — właściciel: publiczne repo, strona (GitHub Pages) i release z GitHub Actions. UI zależy teraz od interfejsu `Launcher` (`AppsApi`, `MediaApi`, `SettingsApi`, `UsageApi`) zamiast `LauncherApp`, żeby screenshoty renderować prawdziwymi ekranami z fikcyjnymi danymi (Roborazzi + Robolectric, `FakeLauncher`) — bez danych z prawdziwego telefonu. Release podpisywany kluczem z sekretów CI; wersja z taga, versionCode = numer uruchomienia workflow.
-
+- **Home content.** Only apps the user adds (long-press in the A–Z list), not every app.
+- **Idle music apps.** An allowed app without a live session shows an “Open” card.
+- **Toolchain.** Homebrew JDK 17 + Android command-line tools; builds from the CLI.
+- **App visibility.** Missing apps in the A–Z list were caused by Android 11 package visibility; fixed with a `MAIN`/`LAUNCHER` `<queries>` entry.
+- **Home reordering.** Drag and drop, then free placement in any cell. One gesture detector per tile (the deepest node consumes moves after a long press) so grid scroll and pager never steal the drag; positions come from `LayoutCoordinates`. Dropping on an occupied cell swaps the two icons. Free cells are outlined while dragging. Older stored lists migrate to cells 0, 1, 2…
+- **Music order.** `musicApps` became an ordered list (`music_order`), reordered with a drag handle in the editor; the old unordered set migrates.
+- **Usage computed from events**, not daily aggregates (which can mix days on some devices). “Background” is foreground-service time — true background CPU time needs system permissions.
+- **Search focus.** The search field can take focus only while the A–Z page is current; otherwise the window's initial focus opened the keyboard over the home screen.
+- **Monochrome icons, brake, gestures, hidden apps** added as described above.
+- **Language.** All repository text is English. UI strings are resources with English defaults and a Polish translation; `TranslationsTest` fails when a key or format argument is missing. A–Z collation follows the system locale.
+- **Releases.** Signed in CI with a key stored only in GitHub secrets; version name from the tag, version code from the workflow run number.

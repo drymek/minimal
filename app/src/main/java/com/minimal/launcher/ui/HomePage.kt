@@ -1,5 +1,7 @@
 package com.minimal.launcher.ui
 
+import androidx.compose.ui.res.stringResource
+import com.minimal.launcher.R
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -92,7 +94,7 @@ fun HomePage(app: Launcher, apps: List<AppEntry>, settings: Settings) {
     if (home.isEmpty()) {
         Box(Modifier.fillMaxSize().then(gestures).padding(32.dp), contentAlignment = Alignment.Center) {
             Text(
-                "Przesuń w lewo, przytrzymaj aplikację i wybierz „Dodaj do ekranu głównego”",
+                stringResource(R.string.home_empty_hint),
                 color = Dim,
                 textAlign = TextAlign.Center,
             )
@@ -260,11 +262,11 @@ private fun TileMenu(app: Launcher, entry: AppEntry, braked: Boolean, expanded: 
     val scope = rememberCoroutineScope()
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         Text(entry.label, color = Dim, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
-        DropdownMenuItem(text = { Text("Usuń z ekranu głównego") }, onClick = {
+        DropdownMenuItem(text = { Text(stringResource(R.string.remove_from_home)) }, onClick = {
             scope.launch { app.settings.removeFromHome(entry.key) }; onDismiss()
         })
         BrakeMenuItem(app, entry, braked, onDismiss)
-        DropdownMenuItem(text = { Text("Informacje o aplikacji") }, onClick = {
+        DropdownMenuItem(text = { Text(stringResource(R.string.app_info)) }, onClick = {
             app.apps.openAppInfo(entry.key); onDismiss()
         })
     }

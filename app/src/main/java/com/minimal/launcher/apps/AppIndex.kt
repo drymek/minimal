@@ -17,8 +17,8 @@ fun searchKey(label: String): String =
 fun letterOf(searchKey: String): Char =
     searchKey.firstOrNull()?.uppercaseChar()?.takeIf { it in 'A'..'Z' } ?: '#'
 
-/** '#' first, then by letter, then Polish collation within a letter — keeps each letter section contiguous. */
-val appOrder: Comparator<AppEntry> = Collator.getInstance(Locale("pl")).let { collator ->
+/** '#' first, then by letter, then [locale] collation within a letter — keeps each letter section contiguous. */
+fun appOrder(locale: Locale): Comparator<AppEntry> = Collator.getInstance(locale).let { collator ->
     compareBy<AppEntry> { if (it.letter == '#') 0 else 1 }
         .thenBy { it.letter }
         .thenBy(collator) { it.label }

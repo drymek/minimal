@@ -44,38 +44,38 @@ import kotlinx.coroutines.flow.flowOf
 /** Made-up apps and data for screenshots — nothing from a real phone. */
 class FakeLauncher : Launcher {
     private val glyphs: Map<String, ImageVector> = mapOf(
-        "Telefon" to Icons.Filled.Call, "Wiadomości" to Icons.Filled.Chat, "Aparat" to Icons.Filled.PhotoCamera,
-        "Mapy" to Icons.Filled.Map, "Zegar" to Icons.Filled.Schedule, "Muzyka" to Icons.Filled.MusicNote,
-        "Podcasty" to Icons.Filled.Podcasts, "Audiobooki" to Icons.Filled.Headphones, "Pogoda" to Icons.Filled.WbSunny,
-        "Notatki" to Icons.Filled.EditNote, "Kalendarz" to Icons.Filled.CalendarMonth, "Poczta" to Icons.Filled.Mail,
-        "Przeglądarka" to Icons.Filled.Public, "Galeria" to Icons.Filled.Image, "Kontakty" to Icons.Filled.Contacts,
-        "Kalkulator" to Icons.Filled.Calculate, "Dokumenty" to Icons.Filled.Description, "Bank" to Icons.Filled.AccountBalance,
-        "Rower" to Icons.Filled.DirectionsBike, "Bieganie" to Icons.Filled.DirectionsRun, "Tłumacz" to Icons.Filled.Translate,
-        "Pliki" to Icons.Filled.Folder, "Feed" to Icons.Filled.DynamicFeed, "Czat" to Icons.Filled.Forum,
-        "Wideo" to Icons.Filled.Movie, "Sklep" to Icons.Filled.ShoppingCart, "Książki" to Icons.Filled.MenuBook,
-        "Ustawienia" to Icons.Filled.Settings, "Kino" to Icons.Filled.Theaters, "Ćwiczenia" to Icons.Filled.FitnessCenter,
-        "Edytor" to Icons.Filled.Brush, "Lista zakupów" to Icons.Filled.Checklist,
-        "Alarm" to Icons.Filled.AccessAlarm, "Dyktafon" to Icons.Filled.Mic, "Latarka" to Icons.Filled.FlashlightOn,
-        "Skaner" to Icons.Filled.QrCodeScanner, "Portfel" to Icons.Filled.AccountBalanceWallet, "Bilety" to Icons.Filled.ConfirmationNumber,
-        "Pociągi" to Icons.Filled.Train, "Taksówka" to Icons.Filled.LocalTaxi, "Loty" to Icons.Filled.Flight,
-        "Noclegi" to Icons.Filled.Hotel, "Jedzenie" to Icons.Filled.Restaurant, "Kawa" to Icons.Filled.LocalCafe,
-        "Apteka" to Icons.Filled.LocalPharmacy, "Zdrowie" to Icons.Filled.Favorite, "Sen" to Icons.Filled.Bedtime,
-        "Medytacja" to Icons.Filled.SelfImprovement, "Woda" to Icons.Filled.WaterDrop, "Spacery" to Icons.Filled.DirectionsWalk,
-        "Basen" to Icons.Filled.Pool, "Gry" to Icons.Filled.SportsEsports, "Łamigłówki" to Icons.Filled.Extension,
-        "Radio" to Icons.Filled.Radio, "Telewizja" to Icons.Filled.Tv, "Chmura" to Icons.Filled.Cloud,
-        "Hasła" to Icons.Filled.Key, "VPN" to Icons.Filled.Shield, "Dom" to Icons.Filled.Home,
-        "Światło" to Icons.Filled.Lightbulb, "Termostat" to Icons.Filled.Thermostat, "Auto" to Icons.Filled.DirectionsCar,
-        "Parking" to Icons.Filled.LocalParking, "Ładowanie" to Icons.Filled.EvStation, "Zadania" to Icons.Filled.TaskAlt,
-        "Projekty" to Icons.Filled.ViewKanban, "Arkusze" to Icons.Filled.TableChart, "Prezentacje" to Icons.Filled.Slideshow,
-        "Wideorozmowy" to Icons.Filled.VideoCall, "Grupy" to Icons.Filled.Groups, "Drukarka" to Icons.Filled.Print,
-        "Nauka" to Icons.Filled.School, "Gazeta" to Icons.Filled.Newspaper, "Kompas" to Icons.Filled.Explore,
-        "Stoper" to Icons.Filled.Timer, "Miarka" to Icons.Filled.Straighten,
+        "Phone" to Icons.Filled.Call, "Messages" to Icons.Filled.Chat, "Camera" to Icons.Filled.PhotoCamera,
+        "Maps" to Icons.Filled.Map, "Clock" to Icons.Filled.Schedule, "Music" to Icons.Filled.MusicNote,
+        "Podcasts" to Icons.Filled.Podcasts, "Audiobooks" to Icons.Filled.Headphones, "Weather" to Icons.Filled.WbSunny,
+        "Notes" to Icons.Filled.EditNote, "Calendar" to Icons.Filled.CalendarMonth, "Mail" to Icons.Filled.Mail,
+        "Browser" to Icons.Filled.Public, "Gallery" to Icons.Filled.Image, "Contacts" to Icons.Filled.Contacts,
+        "Calculator" to Icons.Filled.Calculate, "Docs" to Icons.Filled.Description, "Bank" to Icons.Filled.AccountBalance,
+        "Cycling" to Icons.Filled.DirectionsBike, "Running" to Icons.Filled.DirectionsRun, "Translate" to Icons.Filled.Translate,
+        "Files" to Icons.Filled.Folder, "Feed" to Icons.Filled.DynamicFeed, "Chat" to Icons.Filled.Forum,
+        "Video" to Icons.Filled.Movie, "Shop" to Icons.Filled.ShoppingCart, "Books" to Icons.Filled.MenuBook,
+        "Settings" to Icons.Filled.Settings, "Cinema" to Icons.Filled.Theaters, "Workout" to Icons.Filled.FitnessCenter,
+        "Editor" to Icons.Filled.Brush, "Groceries" to Icons.Filled.Checklist,
+        "Alarm" to Icons.Filled.AccessAlarm, "Recorder" to Icons.Filled.Mic, "Flashlight" to Icons.Filled.FlashlightOn,
+        "Scanner" to Icons.Filled.QrCodeScanner, "Wallet" to Icons.Filled.AccountBalanceWallet, "Tickets" to Icons.Filled.ConfirmationNumber,
+        "Trains" to Icons.Filled.Train, "Taxi" to Icons.Filled.LocalTaxi, "Flights" to Icons.Filled.Flight,
+        "Stays" to Icons.Filled.Hotel, "Food" to Icons.Filled.Restaurant, "Coffee" to Icons.Filled.LocalCafe,
+        "Pharmacy" to Icons.Filled.LocalPharmacy, "Health" to Icons.Filled.Favorite, "Sleep" to Icons.Filled.Bedtime,
+        "Meditation" to Icons.Filled.SelfImprovement, "Water" to Icons.Filled.WaterDrop, "Walks" to Icons.Filled.DirectionsWalk,
+        "Pool" to Icons.Filled.Pool, "Games" to Icons.Filled.SportsEsports, "Puzzles" to Icons.Filled.Extension,
+        "Radio" to Icons.Filled.Radio, "TV" to Icons.Filled.Tv, "Cloud" to Icons.Filled.Cloud,
+        "Passwords" to Icons.Filled.Key, "VPN" to Icons.Filled.Shield, "Home" to Icons.Filled.Home,
+        "Lights" to Icons.Filled.Lightbulb, "Thermostat" to Icons.Filled.Thermostat, "Car" to Icons.Filled.DirectionsCar,
+        "Parking" to Icons.Filled.LocalParking, "Charging" to Icons.Filled.EvStation, "Tasks" to Icons.Filled.TaskAlt,
+        "Projects" to Icons.Filled.ViewKanban, "Sheets" to Icons.Filled.TableChart, "Slides" to Icons.Filled.Slideshow,
+        "Video Call" to Icons.Filled.VideoCall, "Groups" to Icons.Filled.Groups, "Print" to Icons.Filled.Print,
+        "Learn" to Icons.Filled.School, "News" to Icons.Filled.Newspaper, "Compass" to Icons.Filled.Explore,
+        "Timer" to Icons.Filled.Timer, "Measure" to Icons.Filled.Straighten,
     )
 
     val appList: List<AppEntry> = glyphs.keys.map { label ->
         val pkg = "demo." + label.lowercase().filter { it in 'a'..'z' }
         AppEntry(AppKey(ComponentName(pkg, "$pkg.Main"), Process.myUserHandle()), label, isWorkProfile = false)
-    }.sortedWith(appOrder)
+    }.sortedWith(appOrder(java.util.Locale.ENGLISH))
 
     fun entry(label: String) = appList.first { it.label == label }
     private fun key(label: String) = entry(label).key
@@ -84,7 +84,7 @@ class FakeLauncher : Launcher {
     val demoSettings = Settings(
         // 60 of the 96 cells on the screenshot (~62%), with two open bands to show free placement.
         homeApps = ((0..31) + (40..63) + (88..91)).zip(glyphs.keys) { cell, label -> cell to key(label) }.toMap(),
-        musicApps = listOf(pkg("Muzyka"), pkg("Podcasty"), pkg("Audiobooki")),
+        musicApps = listOf(pkg("Music"), pkg("Podcasts"), pkg("Audiobooks")),
         hiddenApps = emptySet(),
         brakedApps = setOf(pkg("Feed")),
     )
@@ -102,9 +102,9 @@ class FakeLauncher : Launcher {
         override val access = MutableStateFlow<MediaAccess>(MediaAccess.Granted)
         override val players = MutableStateFlow(
             mapOf(
-                pkg("Muzyka") to PlayerState.Active(
-                    packageName = pkg("Muzyka"),
-                    title = "Nocny pociąg",
+                pkg("Music") to PlayerState.Active(
+                    packageName = pkg("Music"),
+                    title = "Night Train",
                     artist = "Lumen",
                     art = albumArt(400),
                     playback = Playback.Playing,
@@ -114,10 +114,10 @@ class FakeLauncher : Launcher {
                     positionUpdatedAt = SystemClock.elapsedRealtime(),
                     speed = 0f,
                 ),
-                pkg("Audiobooki") to PlayerState.Active(
-                    packageName = pkg("Audiobooki"),
-                    title = "Rozdział 7",
-                    artist = "Opowieści z gór",
+                pkg("Audiobooks") to PlayerState.Active(
+                    packageName = pkg("Audiobooks"),
+                    title = "Chapter 7",
+                    artist = "Mountain Tales",
                     art = albumArt(400, light = true),
                     playback = Playback.Paused,
                     actions = setOf(Action.PlayPause, Action.Seek),
@@ -130,7 +130,7 @@ class FakeLauncher : Launcher {
         )
         override fun send(packageName: String, action: Action, seekToMs: Long) = Unit
         override fun accessSettingsIntent() = Intent()
-        override fun mediaAppPackages() = setOf(pkg("Muzyka"), pkg("Podcasty"), pkg("Audiobooki"))
+        override fun mediaAppPackages() = setOf(pkg("Music"), pkg("Podcasts"), pkg("Audiobooks"))
     }
 
     override val settings = object : SettingsApi {
@@ -146,8 +146,8 @@ class FakeLauncher : Launcher {
 
     override val usage = object : UsageApi {
         private val minutes = mapOf(
-            "Feed" to (47 to 0), "Wiadomości" to (38 to 0), "Przeglądarka" to (31 to 0), "Mapy" to (22 to 41),
-            "Muzyka" to (6 to 95), "Poczta" to (12 to 0), "Aparat" to (5 to 0), "Audiobooki" to (3 to 54), "Bank" to (2 to 0),
+            "Feed" to (47 to 0), "Messages" to (38 to 0), "Browser" to (31 to 0), "Maps" to (22 to 41),
+            "Music" to (6 to 95), "Mail" to (12 to 0), "Camera" to (5 to 0), "Audiobooks" to (3 to 54), "Bank" to (2 to 0),
         )
         override fun hasAccess() = true
         override fun accessIntents() = emptyList<Intent>()

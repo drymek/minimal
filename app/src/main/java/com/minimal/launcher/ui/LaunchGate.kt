@@ -1,5 +1,7 @@
 package com.minimal.launcher.ui
 
+import androidx.compose.ui.res.stringResource
+import com.minimal.launcher.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -74,18 +76,18 @@ fun BrakeScreen(app: Launcher, entry: AppEntry, onOpen: () -> Unit, onDismiss: (
             Spacer(Modifier.height(16.dp))
             Text(entry.label, color = Color.White, fontSize = 24.sp)
             Spacer(Modifier.height(8.dp))
-            today?.let { Text("Dziś już ${formatDuration(it)}", color = Dim, fontSize = 16.sp) }
+            today?.let { Text(stringResource(R.string.brake_today, formatDuration(it)), color = Dim, fontSize = 16.sp) }
             Spacer(Modifier.height(4.dp))
-            Text("Na pewno teraz?", color = Dim, fontSize = 16.sp, textAlign = TextAlign.Center)
+            Text(stringResource(R.string.brake_question), color = Dim, fontSize = 16.sp, textAlign = TextAlign.Center)
             Spacer(Modifier.height(32.dp))
             OutlinedButton(
                 onClick = onOpen,
                 enabled = left == 0,
                 border = BorderStroke(1.dp, if (left == 0) Color.White else Line),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White, disabledContentColor = Dim),
-            ) { Text(if (left > 0) "Otwórz ($left)" else "Otwórz") }
+            ) { Text(if (left > 0) stringResource(R.string.open_countdown, left) else stringResource(R.string.open)) }
             Spacer(Modifier.height(8.dp))
-            TextButton(onClick = onDismiss) { Text("Nie teraz", color = Color.White) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.not_now), color = Color.White) }
         }
     }
 }

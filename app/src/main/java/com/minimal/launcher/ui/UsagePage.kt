@@ -1,5 +1,8 @@
 package com.minimal.launcher.ui
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import com.minimal.launcher.R
 import android.content.ActivityNotFoundException
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -45,7 +48,7 @@ import com.minimal.launcher.usage.Usage
 import com.minimal.launcher.usage.formatDuration
 import com.minimal.launcher.usage.startOfDay
 
-private enum class Period(val label: String, val days: Long) { Today("Dziś", 0), Week("7 dni", 6) }
+private enum class Period(@StringRes val label: Int, val days: Long) { Today(R.string.period_today, 0), Week(R.string.period_week, 6) }
 
 private val MIN_SHOWN_MS = 60_000L
 
@@ -73,12 +76,12 @@ fun UsagePage(app: Launcher, apps: List<AppEntry>) {
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
         item {
-            Text("Użycie", fontSize = 28.sp, color = Color.White)
+            Text(stringResource(R.string.usage_title), fontSize = 28.sp, color = Color.White)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Period.entries.forEach { p ->
                     TextButton(onClick = { period = p }) {
-                        Text(p.label, color = if (p == period) Color.White else Dim, fontWeight = if (p == period) FontWeight.Bold else null)
+                        Text(stringResource(p.label), color = if (p == period) Color.White else Dim, fontWeight = if (p == period) FontWeight.Bold else null)
                     }
                 }
             }
@@ -89,11 +92,11 @@ fun UsagePage(app: Launcher, apps: List<AppEntry>) {
         }
         item {
             val total = rows.sumOf { it.second.foregroundMs }
-            Text("Czas na ekranie: ${formatDuration(total)}", color = Color.White, fontSize = 18.sp, modifier = Modifier.padding(vertical = 8.dp))
-            Text("„W tle” = czas działania usługi pierwszoplanowej (np. odtwarzanie, nawigacja).", color = Dim, fontSize = 12.sp)
+            Text(stringResource(R.string.screen_time, formatDuration(total)), color = Color.White, fontSize = 18.sp, modifier = Modifier.padding(vertical = 8.dp))
+            Text(stringResource(R.string.background_explainer), color = Dim, fontSize = 12.sp)
             Spacer(Modifier.height(12.dp))
         }
-        if (usage != null && rows.isEmpty()) item { Text("Brak danych za ten okres.", color = Dim) }
+        if (usage != null && rows.isEmpty()) item { Text(stringResource(R.string.no_usage_data), color = Dim) }
         items(rows, key = { it.first.packageName }) { (entry, u) ->
             UsageRow(app, entry, u, fraction = u.foregroundMs.toFloat() / maxMs)
         }
@@ -120,7 +123,7 @@ private fun UsageRow(app: Launcher, entry: AppEntry, usage: Usage, fraction: Flo
             }
             if (usage.serviceMs >= MIN_SHOWN_MS) {
                 Spacer(Modifier.height(4.dp))
-                Text("w tle ${formatDuration(usage.serviceMs)}", color = Dim, fontSize = 12.sp)
+                Text(stringResource(R.string.in_background, formatDuration(usage.serviceMs)), color = Dim, fontSize = 12.sp)
             }
         }
     }
@@ -136,9 +139,9 @@ private fun AccessCard(app: Launcher) {
             .border(1.dp, Line, RoundedCornerShape(16.dp))
             .padding(16.dp),
     ) {
-        Text("Zestawienie wymaga dostępu do danych o użyciu.", color = Color.White)
+        Text(stringResource(R.string.usage_access_needed), color = Color.White)
         Spacer(Modifier.height(4.dp))
-        Text("Włącz „Minimal” na liście, potem wróć tutaj.", color = Dim, fontSize = 13.sp)
+        Text(stringResource(R.string.usage_access_hint), color = Dim, fontSize = 13.sp)
         Spacer(Modifier.height(12.dp))
         OutlinedButton(onClick = {
             app.usage.accessIntents().firstOrNull { intent ->
@@ -148,6 +151,6 @@ private fun AccessCard(app: Launcher) {
                     false
                 }
             }
-        }) { Text("Przyznaj dostęp", color = Color.White) }
+        }) { Text(stringResource(R.string.grant_access), color = Color.White) }
     }
 }
