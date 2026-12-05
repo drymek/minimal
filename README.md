@@ -2,7 +2,7 @@
 
 A black-and-white Android launcher: fewer colours, fewer triggers, less mindless scrolling.
 
-**[Website](https://drymek.github.io/minimal/) · [Download APK](https://github.com/drymek/minimal/releases/latest/download/minimal.apk)**
+**[Website](https://minimal.craftersy.com/) · [Download APK](https://github.com/drymek/minimal/releases/latest/download/minimal.apk)**
 
 | Home | All apps | Music | Usage | Brake |
 |---|---|---|---|---|
