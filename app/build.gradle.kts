@@ -16,6 +16,8 @@ android {
         // CI passes these from the git tag; local builds get a dev version.
         versionCode = System.getenv("VERSION_CODE")?.toInt() ?: 1
         versionName = System.getenv("VERSION_NAME") ?: "0.0.0-dev"
+        // The app is translated to English and Polish only; drop library translations so the UI never mixes languages.
+        resourceConfigurations += listOf("en", "pl")
     }
 
     // Release key lives only in CI secrets. Without it (local builds) release is signed with the debug key.
