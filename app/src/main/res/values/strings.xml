@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gesture_service_label">Minimal – gesty</string>
+    <string name="gesture_service_description">Pozwala launcherowi Minimal zablokować ekran podwójnym stuknięciem i wysunąć powiadomienia ruchem w dół. Usługa nie odczytuje zawartości ekranu.</string>
+</resources>
