@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
     <title>Minimal — A calmer home screen for Android</title>
     <meta
       name="description"
@@ -39,220 +40,130 @@
           <a href="./" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
           <a href="./pl/" hreflang="pl" lang="pl" aria-label="Polski">PL</a>
         </div>
-        <a class="github" href="https://github.com/drymek/minimal">
-          GitHub
-          <svg class="icon" aria-hidden="true"><use href="./icons.svg#external"></use></svg>
-        </a>
       </div>
     </header>
     <main id="main">
       <section class="wrap hero" aria-labelledby="headline">
-        <div class="pitch">
-          <p class="category label">
-            <i aria-hidden="true"></i>
-            Android launcher
-          </p>
-          <h1 id="headline">
-            A calmer
-            <br />
-            <em>home screen.</em>
-          </h1>
-          <p class="lead">
-            Keep the apps you need within reach. Minimal brings a monochrome layout, screen time insights and
-            a pause before distractions to your Android home screen.
-          </p>
-          <div class="actions">
-            <a class="button" href="https://github.com/drymek/minimal/releases/latest/download/minimal.apk">
-              <svg class="icon" aria-hidden="true"><use href="./icons.svg#download"></use></svg>
-              Download APK
-            </a>
-            <a href="#features" class="text-action">
-              Explore features
-              <svg class="icon" aria-hidden="true"><use href="./icons.svg#arrow"></use></svg>
-            </a>
-          </div>
-          <p class="compat">
-            For Android 10 and up
-            <span aria-hidden="true">·</span>
-            <a id="release" href="https://github.com/drymek/minimal/releases/latest">Latest release</a>
-          </p>
+        <h1 id="headline">Minimal</h1>
+        <p class="lead">A black-and-white home screen for Android.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/drymek/minimal/releases/latest/download/minimal.apk">
+            <svg class="icon" aria-hidden="true"><use href="./icons.svg#download"></use></svg>
+            Download APK
+          </a>
+          <a class="text-action" href="https://github.com/drymek/minimal">
+            Source code
+            <svg class="icon" aria-hidden="true"><use href="./icons.svg#external"></use></svg>
+          </a>
         </div>
-        <div class="preview" role="group" aria-label="Launcher screens">
-          <div class="studio">
-            <div class="orbit" aria-hidden="true"></div>
-            <div class="device">
-              <img
-                class="shot home"
-                src="./screenshots/home.png"
-                width="786"
-                height="1704"
-                alt="Monochrome app icons arranged in groups on the home screen"
-              />
-              <img
-                class="shot drawer"
-                src="./screenshots/drawer.png"
-                width="786"
-                height="1704"
-                alt="Alphabetical app list with search and a letter index"
-              />
-              <img
-                class="shot music"
-                src="./screenshots/music.png"
-                width="786"
-                height="1704"
-                alt="Playback controls for music, podcasts and audiobooks"
-              />
-              <img
-                class="shot usage"
-                src="./screenshots/usage.png"
-                width="786"
-                height="1704"
-                alt="Screen time and background activity by app"
-              />
-              <img
-                class="shot brake"
-                src="./screenshots/brake.png"
-                width="786"
-                height="1704"
-                alt="Five-second countdown before opening a selected app"
-              />
-            </div>
-          </div>
-          <div class="preview-bar">
-            <div>
-              <span class="caption home">
-                <b>01 / 05</b>
-                Home screen
-              </span>
-              <span class="caption drawer">
-                <b>02 / 05</b>
-                All apps
-              </span>
-              <span class="caption music">
-                <b>03 / 05</b>
-                Music
-              </span>
-              <span class="caption usage">
-                <b>04 / 05</b>
-                Usage
-              </span>
-              <span class="caption brake">
-                <b>05 / 05</b>
-                App pause
-              </span>
-            </div>
-            <div class="selectors">
-              <label title="Home screen">
-                <input type="radio" name="preview" value="home" aria-label="Home screen" checked />
-                <span></span>
-              </label>
-              <label title="All apps">
-                <input type="radio" name="preview" value="drawer" aria-label="All apps" />
-                <span></span>
-              </label>
-              <label title="Music">
-                <input type="radio" name="preview" value="music" aria-label="Music" />
-                <span></span>
-              </label>
-              <label title="Usage">
-                <input type="radio" name="preview" value="usage" aria-label="Usage" />
-                <span></span>
-              </label>
-              <label title="App pause">
-                <input type="radio" name="preview" value="brake" aria-label="App pause" />
-                <span></span>
-              </label>
-            </div>
-          </div>
-        </div>
+        <p class="compat">
+          For Android 10 and up
+          <span aria-hidden="true">·</span>
+          <a id="release" href="https://github.com/drymek/minimal/releases/latest">Latest release</a>
+        </p>
       </section>
-      <div class="facts">
-        <div class="wrap facts-grid">
-          <div>
-            <svg class="icon" aria-hidden="true"><use href="./icons.svg#lock"></use></svg>
-            <div>
-              <strong>Private by design</strong>
-              <p>Usage data stays on your phone.</p>
-            </div>
-          </div>
-          <div>
-            <svg class="icon" aria-hidden="true"><use href="./icons.svg#briefcase"></use></svg>
-            <div>
-              <strong>Work profile support</strong>
-              <p>Find work and personal apps in one list.</p>
-            </div>
-          </div>
-          <div>
-            <svg class="icon" aria-hidden="true"><use href="./icons.svg#code"></use></svg>
-            <div>
-              <strong>Open source</strong>
-              <p>Review the code under the MIT license.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <section class="wrap screens" aria-label="Launcher screens" tabindex="0">
+        <figure>
+          <a href="./screenshots/home.png" aria-label="Enlarge screenshot — Home screen">
+            <img
+              src="./screenshots/home.png"
+              width="786"
+              height="1704"
+              alt="Monochrome app icons arranged in groups on the home screen"
+            />
+          </a>
+          <figcaption>Home screen</figcaption>
+        </figure>
+        <figure>
+          <a href="./screenshots/drawer.png" aria-label="Enlarge screenshot — All apps">
+            <img
+              src="./screenshots/drawer.png"
+              width="786"
+              height="1704"
+              alt="Alphabetical app list with search and a letter index"
+            />
+          </a>
+          <figcaption>All apps</figcaption>
+        </figure>
+        <figure>
+          <a href="./screenshots/music.png" aria-label="Enlarge screenshot — Music">
+            <img
+              src="./screenshots/music.png"
+              width="786"
+              height="1704"
+              alt="Playback controls for music, podcasts and audiobooks"
+            />
+          </a>
+          <figcaption>Music</figcaption>
+        </figure>
+        <figure>
+          <a href="./screenshots/usage.png" aria-label="Enlarge screenshot — Usage">
+            <img
+              src="./screenshots/usage.png"
+              width="786"
+              height="1704"
+              alt="Screen time and background activity by app"
+            />
+          </a>
+          <figcaption>Usage</figcaption>
+        </figure>
+        <figure>
+          <a href="./screenshots/brake.png" aria-label="Enlarge screenshot — App pause">
+            <img
+              src="./screenshots/brake.png"
+              width="786"
+              height="1704"
+              alt="Five-second countdown before opening a selected app"
+            />
+          </a>
+          <figcaption>App pause</figcaption>
+        </figure>
+      </section>
       <section class="wrap features" id="features">
-        <p class="label section-label">Features</p>
-        <h2>Designed for everyday focus.</h2>
+        <h2>Features</h2>
         <div class="cards">
           <article>
-            <div class="sample" aria-hidden="true"><div class="tile-sample"></div></div>
-            <div class="card-copy">
-              <p class="label">Home screen</p>
-              <h3>Put essentials first</h3>
-              <p>
-                Arrange monochrome icons anywhere on the grid, search your apps A–Z and hide the ones you
-                rarely open.
-              </p>
-            </div>
+            <h3>Your home screen</h3>
+            <p>
+              Place monochrome icons anywhere on the grid. Search all apps alphabetically and hide the ones
+              you rarely open.
+            </p>
           </article>
           <article>
-            <div class="sample" aria-hidden="true">
-              <div class="bar-sample">
-                <i></i>
-                <i></i>
-                <i></i>
-                <i></i>
-              </div>
-            </div>
-            <div class="card-copy">
-              <p class="label">Usage</p>
-              <h3>See where your time goes</h3>
-              <p>
-                Compare screen time and background activity for each app, for today or the past seven days.
-              </p>
-            </div>
+            <h3>Screen time</h3>
+            <p>
+              See how long each app was on screen or active in the background, today or over the past seven
+              days.
+            </p>
           </article>
           <article>
-            <div class="sample" aria-hidden="true">
-              <div class="time-sample">
-                05
-                <span>s</span>
-              </div>
-            </div>
-            <div class="card-copy">
-              <p class="label">App pause</p>
-              <h3>Break the habit</h3>
-              <p>
-                Add a five-second pause before selected apps open. See how long you’ve used them today and
-                decide whether to continue.
-              </p>
-            </div>
+            <h3>A five-second pause</h3>
+            <p>Pause before opening selected apps. Minimal shows how much time you’ve spent in them today.</p>
+          </article>
+          <article>
+            <h3>Music and gestures</h3>
+            <p>
+              Control music, podcasts and audiobooks from one screen. Swipe down for notifications or
+              double-tap an empty space to lock the phone.
+            </p>
+          </article>
+          <article>
+            <h3>Work profile</h3>
+            <p>Find your work and personal apps in the same list.</p>
+          </article>
+          <article>
+            <h3>Privacy</h3>
+            <p>
+              Minimal has no internet permission. Your usage data stays on your phone. The source code is
+              available under the MIT license.
+            </p>
           </article>
         </div>
-        <details class="extra">
-          <summary>Music and gestures</summary>
-          <p>
-            Control music, podcasts and audiobooks from one screen. Swipe down for notifications or double-tap
-            an empty space to lock the phone.
-          </p>
-        </details>
       </section>
       <section class="install" id="install">
         <div class="wrap setup">
           <div>
-            <p class="label section-label">Installation</p>
-            <h2>Set up Minimal</h2>
+            <h2>Installation</h2>
             <p class="install-lead">
               Install the signed APK from GitHub on a phone running Android 10 or later. The app is available
               in English and Polish.
