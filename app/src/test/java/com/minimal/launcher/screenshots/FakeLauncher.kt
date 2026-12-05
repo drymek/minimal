@@ -55,6 +55,21 @@ class FakeLauncher : Launcher {
         "Wideo" to Icons.Filled.Movie, "Sklep" to Icons.Filled.ShoppingCart, "Książki" to Icons.Filled.MenuBook,
         "Ustawienia" to Icons.Filled.Settings, "Kino" to Icons.Filled.Theaters, "Ćwiczenia" to Icons.Filled.FitnessCenter,
         "Edytor" to Icons.Filled.Brush, "Lista zakupów" to Icons.Filled.Checklist,
+        "Alarm" to Icons.Filled.AccessAlarm, "Dyktafon" to Icons.Filled.Mic, "Latarka" to Icons.Filled.FlashlightOn,
+        "Skaner" to Icons.Filled.QrCodeScanner, "Portfel" to Icons.Filled.AccountBalanceWallet, "Bilety" to Icons.Filled.ConfirmationNumber,
+        "Pociągi" to Icons.Filled.Train, "Taksówka" to Icons.Filled.LocalTaxi, "Loty" to Icons.Filled.Flight,
+        "Noclegi" to Icons.Filled.Hotel, "Jedzenie" to Icons.Filled.Restaurant, "Kawa" to Icons.Filled.LocalCafe,
+        "Apteka" to Icons.Filled.LocalPharmacy, "Zdrowie" to Icons.Filled.Favorite, "Sen" to Icons.Filled.Bedtime,
+        "Medytacja" to Icons.Filled.SelfImprovement, "Woda" to Icons.Filled.WaterDrop, "Spacery" to Icons.Filled.DirectionsWalk,
+        "Basen" to Icons.Filled.Pool, "Gry" to Icons.Filled.SportsEsports, "Łamigłówki" to Icons.Filled.Extension,
+        "Radio" to Icons.Filled.Radio, "Telewizja" to Icons.Filled.Tv, "Chmura" to Icons.Filled.Cloud,
+        "Hasła" to Icons.Filled.Key, "VPN" to Icons.Filled.Shield, "Dom" to Icons.Filled.Home,
+        "Światło" to Icons.Filled.Lightbulb, "Termostat" to Icons.Filled.Thermostat, "Auto" to Icons.Filled.DirectionsCar,
+        "Parking" to Icons.Filled.LocalParking, "Ładowanie" to Icons.Filled.EvStation, "Zadania" to Icons.Filled.TaskAlt,
+        "Projekty" to Icons.Filled.ViewKanban, "Arkusze" to Icons.Filled.TableChart, "Prezentacje" to Icons.Filled.Slideshow,
+        "Wideorozmowy" to Icons.Filled.VideoCall, "Grupy" to Icons.Filled.Groups, "Drukarka" to Icons.Filled.Print,
+        "Nauka" to Icons.Filled.School, "Gazeta" to Icons.Filled.Newspaper, "Kompas" to Icons.Filled.Explore,
+        "Stoper" to Icons.Filled.Timer, "Miarka" to Icons.Filled.Straighten,
     )
 
     val appList: List<AppEntry> = glyphs.keys.map { label ->
@@ -67,13 +82,8 @@ class FakeLauncher : Launcher {
     fun pkg(label: String) = entry(label).packageName
 
     val demoSettings = Settings(
-        homeApps = mapOf(
-            0 to key("Telefon"), 1 to key("Wiadomości"), 2 to key("Aparat"), 3 to key("Mapy"), 7 to key("Zegar"),
-            16 to key("Kalendarz"), 17 to key("Poczta"), 18 to key("Notatki"),
-            31 to key("Pogoda"),
-            56 to key("Muzyka"), 57 to key("Podcasty"), 58 to key("Audiobooki"),
-            88 to key("Przeglądarka"), 89 to key("Bank"), 90 to key("Rower"), 91 to key("Lista zakupów"),
-        ),
+        // 60 of the 96 cells on the screenshot (~62%), with two open bands to show free placement.
+        homeApps = ((0..31) + (40..63) + (88..91)).zip(glyphs.keys) { cell, label -> cell to key(label) }.toMap(),
         musicApps = listOf(pkg("Muzyka"), pkg("Podcasty"), pkg("Audiobooki")),
         hiddenApps = emptySet(),
         brakedApps = setOf(pkg("Feed")),
