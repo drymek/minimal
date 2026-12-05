@@ -32,7 +32,8 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w393dp-h852dp-xhdpi")
-class ScreenshotsTest {
+open class ScreenshotsTest {
+    protected open val screenshotDirectory = "../docs/screenshots"
     @get:Rule val compose = createComposeRule()
     private val fake = FakeLauncher()
 
@@ -46,7 +47,7 @@ class ScreenshotsTest {
             }
         }
         compose.mainClock.advanceTimeBy(500)
-        compose.onRoot().captureRoboImage("../docs/screenshots/$name.png")
+        compose.onRoot().captureRoboImage("$screenshotDirectory/$name.png")
     }
 
     @Test fun home() = shot("home") { HomePage(fake, fake.appList, fake.demoSettings) }
@@ -58,4 +59,9 @@ class ScreenshotsTest {
     @Test fun usage() = shot("usage") { UsagePage(fake, fake.appList) }
 
     @Test fun brake() = shot("brake") { BrakeScreen(fake, fake.entry("Feed"), onOpen = {}, onDismiss = {}) }
+}
+
+@Config(qualifiers = "pl-w393dp-h852dp-xhdpi")
+class PolishScreenshotsTest : ScreenshotsTest() {
+    override val screenshotDirectory = "../docs/screenshots/pl"
 }

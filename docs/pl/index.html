@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minimal — Spokojniejszy ekran główny na Androida</title>
+    <meta
+      name="description"
+      content="Minimalistyczny launcher na Androida. Ułóż własny ekran główny, sprawdź czas w aplikacjach i ustaw pięć sekund przerwy przed ich otwarciem. Bezpłatny, z otwartym kodem."
+    />
+    <meta property="og:title" content="Minimal — Spokojniejszy ekran główny na Androida" />
+    <meta
+      property="og:description"
+      content="Minimalistyczny launcher na Androida. Ułóż własny ekran główny, sprawdź czas w aplikacjach i ustaw pięć sekund przerwy przed ich otwarciem. Bezpłatny, z otwartym kodem."
+    />
+    <meta property="og:url" content="https://drymek.github.io/minimal/pl/" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:image" content="https://drymek.github.io/minimal/screenshots/home.png" />
+    <link rel="canonical" href="https://drymek.github.io/minimal/pl/" />
+    <link rel="alternate" hreflang="en" href="https://drymek.github.io/minimal/" />
+    <link rel="alternate" hreflang="pl" href="https://drymek.github.io/minimal/pl/" />
+    <link rel="alternate" hreflang="x-default" href="https://drymek.github.io/minimal/" />
+    <link rel="stylesheet" href="../style.css" />
+    <script defer src="../release.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Przejdź do treści</a>
+    <header class="wrap topbar">
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true"></span>
+        Minimal
+      </a>
+      <nav aria-label="Nawigacja główna">
+        <a href="#features">Funkcje</a>
+        <a href="#install">Instalacja</a>
+      </nav>
+      <div class="header-end">
+        <div class="languages" role="group" aria-label="Język">
+          <a href="../" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a href="../pl/" hreflang="pl" lang="pl" aria-label="Polski" aria-current="page">PL</a>
+        </div>
+        <a class="github" href="https://github.com/drymek/minimal">
+          GitHub
+          <svg class="icon" aria-hidden="true"><use href="../icons.svg#external"></use></svg>
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="wrap hero" aria-labelledby="headline">
+        <div class="pitch">
+          <p class="category label">
+            <i aria-hidden="true"></i>
+            Launcher na Androida
+          </p>
+          <h1 id="headline">
+            Spokojniejszy
+            <br />
+            <em>ekran główny.</em>
+          </h1>
+          <p class="lead">
+            Miej pod ręką aplikacje, których potrzebujesz. Minimal porządkuje ekran główny, pokazuje czas
+            spędzony w aplikacjach i daje chwilę namysłu, zanim otworzysz te, które Cię rozpraszają.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/drymek/minimal/releases/latest/download/minimal.apk">
+              <svg class="icon" aria-hidden="true"><use href="../icons.svg#download"></use></svg>
+              Pobierz APK
+            </a>
+            <a href="#features" class="text-action">
+              Poznaj funkcje
+              <svg class="icon" aria-hidden="true"><use href="../icons.svg#arrow"></use></svg>
+            </a>
+          </div>
+          <p class="compat">
+            Na Androida 10 i nowsze wersje
+            <span aria-hidden="true">·</span>
+            <a id="release" href="https://github.com/drymek/minimal/releases/latest">Najnowsze wydanie</a>
+          </p>
+        </div>
+        <div class="preview" role="group" aria-label="Ekrany launchera">
+          <div class="studio">
+            <div class="orbit" aria-hidden="true"></div>
+            <div class="device">
+              <img
+                class="shot home"
+                src="../screenshots/pl/home.png"
+                width="786"
+                height="1704"
+                alt="Monochromatyczne ikony ułożone w grupy na ekranie głównym"
+              />
+              <img
+                class="shot drawer"
+                src="../screenshots/pl/drawer.png"
+                width="786"
+                height="1704"
+                alt="Alfabetyczna lista aplikacji z wyszukiwarką i indeksem liter"
+              />
+              <img
+                class="shot music"
+                src="../screenshots/pl/music.png"
+                width="786"
+                height="1704"
+                alt="Sterowanie muzyką, podcastami i audiobookami"
+              />
+              <img
+                class="shot usage"
+                src="../screenshots/pl/usage.png"
+                width="786"
+                height="1704"
+                alt="Czas na ekranie i aktywność w tle dla poszczególnych aplikacji"
+              />
+              <img
+                class="shot brake"
+                src="../screenshots/pl/brake.png"
+                width="786"
+                height="1704"
+                alt="Pięciosekundowe odliczanie przed otwarciem wybranej aplikacji"
+              />
+            </div>
+          </div>
+          <div class="preview-bar">
+            <div>
+              <span class="caption home">
+                <b>01 / 05</b>
+                Ekran główny
+              </span>
+              <span class="caption drawer">
+                <b>02 / 05</b>
+                Aplikacje
+              </span>
+              <span class="caption music">
+                <b>03 / 05</b>
+                Muzyka
+              </span>
+              <span class="caption usage">
+                <b>04 / 05</b>
+                Użycie
+              </span>
+              <span class="caption brake">
+                <b>05 / 05</b>
+                Hamulec
+              </span>
+            </div>
+            <div class="selectors">
+              <label title="Ekran główny">
+                <input type="radio" name="preview" value="home" aria-label="Ekran główny" checked />
+                <span></span>
+              </label>
+              <label title="Aplikacje">
+                <input type="radio" name="preview" value="drawer" aria-label="Aplikacje" />
+                <span></span>
+              </label>
+              <label title="Muzyka">
+                <input type="radio" name="preview" value="music" aria-label="Muzyka" />
+                <span></span>
+              </label>
+              <label title="Użycie">
+                <input type="radio" name="preview" value="usage" aria-label="Użycie" />
+                <span></span>
+              </label>
+              <label title="Hamulec">
+                <input type="radio" name="preview" value="brake" aria-label="Hamulec" />
+                <span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="facts">
+        <div class="wrap facts-grid">
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="../icons.svg#lock"></use></svg>
+            <div>
+              <strong>Prywatność</strong>
+              <p>Dane o użyciu zostają na telefonie.</p>
+            </div>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="../icons.svg#briefcase"></use></svg>
+            <div>
+              <strong>Obsługa profilu służbowego</strong>
+              <p>Aplikacje prywatne i służbowe na jednej liście.</p>
+            </div>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="../icons.svg#code"></use></svg>
+            <div>
+              <strong>Otwarty kod</strong>
+              <p>Kod źródłowy jest dostępny na licencji MIT.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="wrap features" id="features">
+        <p class="label section-label">Funkcje</p>
+        <h2>Aplikacje i czas pod kontrolą.</h2>
+        <div class="cards">
+          <article>
+            <div class="sample" aria-hidden="true"><div class="tile-sample"></div></div>
+            <div class="card-copy">
+              <p class="label">Ekran główny</p>
+              <h3>Najważniejsze pod ręką</h3>
+              <p>
+                Rozmieść monochromatyczne ikony w dowolnych miejscach siatki. Przeszukuj listę A–Z i ukrywaj
+                aplikacje, po które rzadko sięgasz.
+              </p>
+            </div>
+          </article>
+          <article>
+            <div class="sample" aria-hidden="true">
+              <div class="bar-sample">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <div class="card-copy">
+              <p class="label">Użycie</p>
+              <h3>Zobacz, co zajmuje Ci czas</h3>
+              <p>
+                Sprawdź, ile czasu aplikacja była na ekranie, a ile działała w tle. Wybierz dzisiejsze dane
+                lub podsumowanie ostatnich siedmiu dni.
+              </p>
+            </div>
+          </article>
+          <article>
+            <div class="sample" aria-hidden="true">
+              <div class="time-sample">
+                05
+                <span>s</span>
+              </div>
+            </div>
+            <div class="card-copy">
+              <p class="label">Hamulec</p>
+              <h3>Chwila przed otwarciem</h3>
+              <p>
+                Ustaw pięć sekund przerwy przed otwarciem wybranych aplikacji. Zobacz, ile czasu zajęły Ci
+                dzisiaj, i zdecyduj, czy chcesz do nich wrócić.
+              </p>
+            </div>
+          </article>
+        </div>
+        <details class="extra">
+          <summary>Muzyka i gesty</summary>
+          <p>
+            Steruj muzyką, podcastami i audiobookami na jednym ekranie. Przesuń palcem w dół, by otworzyć
+            powiadomienia, lub stuknij dwukrotnie puste miejsce, by zablokować telefon.
+          </p>
+        </details>
+      </section>
+      <section class="install" id="install">
+        <div class="wrap setup">
+          <div>
+            <p class="label section-label">Instalacja</p>
+            <h2>Skonfiguruj Minimal</h2>
+            <p class="install-lead">
+              Zainstaluj podpisany plik APK z GitHuba na telefonie z Androidem 10 lub nowszym. Aplikacja
+              działa po polsku i angielsku.
+            </p>
+            <a class="button" href="https://github.com/drymek/minimal/releases/latest/download/minimal.apk">
+              <svg class="icon" aria-hidden="true"><use href="../icons.svg#download"></use></svg>
+              Pobierz APK
+            </a>
+          </div>
+          <div>
+            <ol>
+              <li>
+                <h3>Zainstaluj plik APK</h3>
+                <p>
+                  Otwórz pobrany plik. Jeśli Android o to poprosi, zezwól przeglądarce na instalowanie
+                  aplikacji.
+                </p>
+              </li>
+              <li>
+                <h3>Ustaw ekran główny</h3>
+                <p>Otwórz Minimal i wybierz go jako domyślną aplikację ekranu głównego.</p>
+              </li>
+              <li>
+                <h3>Dodaj ulubione aplikacje</h3>
+                <p>
+                  Przesuń palcem w lewo, przytrzymaj ikonę aplikacji i wybierz „Dodaj do ekranu głównego”.
+                </p>
+              </li>
+            </ol>
+            <details>
+              <summary>Opcjonalne uprawnienia</summary>
+              <p>
+                Sterowanie muzyką wymaga dostępu do powiadomień. Statystyki i czas wyświetlany podczas przerwy
+                wymagają dostępu do danych o użyciu. Blokada podwójnym stuknięciem korzysta z ułatwień
+                dostępu. Jeśli na Androidzie 13 lub nowszym przełącznik jest nieaktywny, otwórz informacje o
+                aplikacji i w menu wybierz „Zezwól na ustawienia z ograniczeniami”.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true"></span>
+        Minimal
+      </a>
+      <div>
+        <a href="https://github.com/drymek/minimal/blob/main/LICENSE">Licencja MIT</a>
+        <a href="https://github.com/drymek/minimal/releases">
+          Wszystkie wydania
+          <svg class="icon" aria-hidden="true"><use href="../icons.svg#external"></use></svg>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
