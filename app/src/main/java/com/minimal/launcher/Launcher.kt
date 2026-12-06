@@ -44,7 +44,8 @@ interface SettingsApi {
     suspend fun setMusicApp(packageName: String, enabled: Boolean)
     suspend fun setMusicOrder(packages: List<String>)
     suspend fun setHidden(key: AppKey, hidden: Boolean)
-    suspend fun setBrake(packageName: String, on: Boolean)
+    /** [allowanceMin] = daily minutes before the brake kicks in (0 = always); null turns the brake off. */
+    suspend fun setBrake(packageName: String, allowanceMin: Int?)
 }
 
 interface UsageApi {

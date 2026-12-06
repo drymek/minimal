@@ -21,8 +21,8 @@ data class Settings(
     val musicApps: List<String>,
     /** Removed from the A–Z list and search. */
     val hiddenApps: Set<AppKey>,
-    /** Packages that open only after a short pause (the "brake"). */
-    val brakedApps: Set<String>,
+    /** Braked package → daily allowance in minutes (0 = always). See Brake.kt. */
+    val brakes: Map<String, Int>,
 )
 
 private val Context.dataStore by preferencesDataStore("settings")
@@ -40,7 +40,7 @@ class SettingsStore(private val context: Context) : SettingsApi {
             homeApps = p.home(),
             musicApps = p.music(),
             hiddenApps = p[HIDDEN].orEmpty().mapNotNull(::decode).toSet(),
-            brakedApps = p[BRAKE].orEmpty(),
+            brakes = decodeBrakes(p[BRAKE].orEmpty()),
         )
     }
 
@@ -65,10 +65,10 @@ class SettingsStore(private val context: Context) : SettingsApi {
         }
     }
 
-    override suspend fun setBrake(packageName: String, on: Boolean) {
+    override suspend fun setBrake(packageName: String, allowanceMin: Int?) {
         context.dataStore.edit { p ->
-            val current = p[BRAKE].orEmpty()
-            p[BRAKE] = if (on) current + packageName else current - packageName
+            val current = decodeBrakes(p[BRAKE].orEmpty())
+            p[BRAKE] = encodeBrakes(if (allowanceMin == null) current - packageName else current + (packageName to allowanceMin))
         }
     }
 

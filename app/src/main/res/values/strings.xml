@@ -37,6 +37,9 @@
     <string name="drag">Drag</string>
     <string name="brake_on">Turn on brake</string>
     <string name="brake_off">Turn off brake</string>
+    <string name="brake_current">Brake: %1$s</string>
+    <string name="brake_always">every time</string>
+    <string name="brake_after">after %1$d min a day</string>
     <string name="lock_dialog_title">Double-tap to lock</string>
     <string name="lock_dialog_text">Android lets only accessibility services lock the screen. Turn on “Minimal – gestures” in Accessibility (Installed apps). If the switch is greyed out: App info → ⋮ → “Allow restricted settings”.</string>
     <string name="open_settings">Open settings</string>

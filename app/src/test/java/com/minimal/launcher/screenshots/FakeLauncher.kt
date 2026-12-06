@@ -86,7 +86,7 @@ class FakeLauncher : Launcher {
         homeApps = ((0..31) + (40..63) + (88..91)).zip(glyphs.keys) { cell, label -> cell to key(label) }.toMap(),
         musicApps = listOf(pkg("Music"), pkg("Podcasts"), pkg("Audiobooks")),
         hiddenApps = emptySet(),
-        brakedApps = setOf(pkg("Feed")),
+        brakes = mapOf(pkg("Feed") to 0),
     )
 
     override val apps = object : AppsApi {
@@ -141,7 +141,7 @@ class FakeLauncher : Launcher {
         override suspend fun setMusicApp(packageName: String, enabled: Boolean) = Unit
         override suspend fun setMusicOrder(packages: List<String>) = Unit
         override suspend fun setHidden(key: AppKey, hidden: Boolean) = Unit
-        override suspend fun setBrake(packageName: String, on: Boolean) = Unit
+        override suspend fun setBrake(packageName: String, allowanceMin: Int?) = Unit
     }
 
     override val usage = object : UsageApi {

@@ -122,7 +122,7 @@ fun DrawerPage(app: Launcher, apps: List<AppEntry>, settings: Settings, isCurren
                             row.entry,
                             onHome = row.entry.key in homeSet,
                             hidden = row.entry.key in hidden,
-                            braked = row.entry.packageName in settings.brakedApps,
+                            brake = settings.brakes[row.entry.packageName],
                         )
                     }
                 }
@@ -176,7 +176,7 @@ private fun SearchField(focusable: Boolean, query: String, onQueryChange: (Strin
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun AppRow(app: Launcher, entry: AppEntry, onHome: Boolean, hidden: Boolean, braked: Boolean) {
+private fun AppRow(app: Launcher, entry: AppEntry, onHome: Boolean, hidden: Boolean, brake: Int?) {
     val launch = LocalLaunch.current
     var menu by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -207,7 +207,7 @@ private fun AppRow(app: Launcher, entry: AppEntry, onHome: Boolean, hidden: Bool
                     menu = false
                 },
             )
-            BrakeMenuItem(app, entry, braked, onDone = { menu = false })
+            BrakeMenuItems(app, entry, brake, onDone = { menu = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.app_info)) }, onClick = {
                 app.apps.openAppInfo(entry.key); menu = false
             })

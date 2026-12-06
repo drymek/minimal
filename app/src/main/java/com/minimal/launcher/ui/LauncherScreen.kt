@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.minimal.launcher.Launcher
+import com.minimal.launcher.settings.brakeApplies
+import com.minimal.launcher.usage.startOfDay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -46,7 +48,17 @@ fun LauncherScreen(app: Launcher, homePresses: Flow<Unit>) {
 
     val s = settings ?: return
     val launch: (AppEntry) -> Unit = { entry ->
-        if (entry.packageName in s.brakedApps) braking = entry else app.apps.launch(entry.key)
+        val allowance = s.brakes[entry.packageName]
+        when {
+            allowance == null -> app.apps.launch(entry.key)
+            allowance == 0 -> braking = entry
+            else -> scope.launch {
+                val today = if (app.usage.hasAccess()) {
+                    app.usage.load(startOfDay(0), System.currentTimeMillis())[entry.packageName]?.foregroundMs ?: 0L
+                } else null
+                if (brakeApplies(allowance, today)) braking = entry else app.apps.launch(entry.key)
+            }
+        }
     }
 
     CompositionLocalProvider(LocalLaunch provides launch) {

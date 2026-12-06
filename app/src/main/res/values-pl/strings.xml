@@ -37,6 +37,9 @@
     <string name="drag">Przeciągnij</string>
     <string name="brake_on">Włącz hamulec</string>
     <string name="brake_off">Wyłącz hamulec</string>
+    <string name="brake_current">Hamulec: %1$s</string>
+    <string name="brake_always">zawsze</string>
+    <string name="brake_after">po %1$d min dziennie</string>
     <string name="lock_dialog_title">Blokada podwójnym stuknięciem</string>
     <string name="lock_dialog_text">Android pozwala blokować ekran tylko usługom ułatwień dostępu. Włącz „Minimal – gesty” w Ułatwieniach dostępu (Zainstalowane aplikacje). Jeśli przełącznik jest wyszarzony: Informacje o aplikacji → ⋮ → „Zezwól na ustawienia z ograniczeniami”.</string>
     <string name="open_settings">Otwórz ustawienia</string>

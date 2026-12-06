@@ -82,6 +82,7 @@ fun HomePage(app: Launcher, apps: List<AppEntry>, settings: Settings) {
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
     val slop = LocalViewConfiguration.current.touchSlop
+    val iconRotation by rememberIconRotation()
 
     if (askAccessibility) AccessibilityDialog(onDismiss = { askAccessibility = false })
 
@@ -188,6 +189,7 @@ fun HomePage(app: Launcher, apps: List<AppEntry>, settings: Settings) {
                                     .align(Alignment.TopCenter)
                                     .size(iconSize)
                                     .graphicsLayer {
+                                        rotationZ = iconRotation
                                         val d = drag?.takeIf { it.key == entry.key } ?: return@graphicsLayer
                                         translationX = d.delta.x
                                         translationY = d.delta.y
@@ -198,7 +200,7 @@ fun HomePage(app: Launcher, apps: List<AppEntry>, settings: Settings) {
                             TileMenu(
                                 app,
                                 entry,
-                                braked = entry.packageName in settings.brakedApps,
+                                brake = settings.brakes[entry.packageName],
                                 expanded = menuFor == entry.key,
                                 onDismiss = { menuFor = null },
                             )
@@ -258,14 +260,14 @@ private suspend fun PointerInputScope.tileGestures(
 }
 
 @Composable
-private fun TileMenu(app: Launcher, entry: AppEntry, braked: Boolean, expanded: Boolean, onDismiss: () -> Unit) {
+private fun TileMenu(app: Launcher, entry: AppEntry, brake: Int?, expanded: Boolean, onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         Text(entry.label, color = Dim, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
         DropdownMenuItem(text = { Text(stringResource(R.string.remove_from_home)) }, onClick = {
             scope.launch { app.settings.removeFromHome(entry.key) }; onDismiss()
         })
-        BrakeMenuItem(app, entry, braked, onDismiss)
+        BrakeMenuItems(app, entry, brake, onDismiss)
         DropdownMenuItem(text = { Text(stringResource(R.string.app_info)) }, onClick = {
             app.apps.openAppInfo(entry.key); onDismiss()
         })
