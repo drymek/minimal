@@ -65,7 +65,7 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--secondary); font-size: 21px; }
 details[open] summary::after { content: "−"; }
 footer { justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-block: 28px; }
-footer div { gap: 20px; }
+footer div { flex-wrap: wrap; gap: 12px 20px; }
 footer div a { gap: 5px; }
 
 @media (max-width: 850px) {
